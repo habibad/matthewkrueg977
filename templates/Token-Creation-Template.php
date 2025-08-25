@@ -1419,32 +1419,55 @@ get_header(); ?>
             reviewContent.innerHTML = html;
         }
 
-        function createToken() {
-            const createBtn = document.getElementById('createBtn');
-            
-            // Check if payment is required (SOL > 0)
-            const quoteAmount = parseFloat(tokenData.quoteAmount || 0);
-            
-            if (tokenData.addLiquidity && quoteAmount > 0) {
-                // Show payment modal instead
-                showPaymentModal(quoteAmount);
-                return;
-            }
-            
-            // Show loading state for free tokens
-            createBtn.innerHTML = '<div class="loading-spinner"></div>Creating Token...';
-            createBtn.disabled = true;
+       function createToken() {
+    const createBtn = document.getElementById('createBtn');
+    
+    // Check if payment is required (SOL > 0)
+    const quoteAmount = parseFloat(tokenData.quoteAmount || 0);
+    
+    if (tokenData.addLiquidity && quoteAmount > 0) {
+        // Show payment modal instead
+        showPaymentModal(quoteAmount);
+        return;
+    }
+    
+    // Show loading state for free tokens
+    createBtn.innerHTML = '<div class="loading-spinner"></div>Creating Token...';
+    createBtn.disabled = true;
 
-            // Simulate token creation process
-            setTimeout(() => {
-                completeTokenCreation();
-                
-                // Reset button
-                createBtn.innerHTML = 'Create Token';
-                createBtn.disabled = false;
-                
-            }, 3000); // 3 second delay to simulate processing
-        }
+    // Simulate token creation process
+    setTimeout(() => {
+        completeTokenCreation();
+        // Save token data to localStorage
+        saveTokenToLocalStorage(tokenData);
+
+        // Reset button
+        createBtn.innerHTML = 'Create Token';
+        createBtn.disabled = false;
+    }, 3000); // Simulate 3-second delay for processing
+}
+
+// Function to save token data to localStorage
+function saveTokenToLocalStorage(tokenData) {
+    let createdTokens = JSON.parse(localStorage.getItem('createdTokens')) || [];
+
+    // Prepare token data object
+    const newToken = {
+        name: tokenData.name,
+        symbol: tokenData.symbol,
+        icon: tokenData.icon || '',  // Fallback to empty if no icon is uploaded
+        totalSupply: tokenData.totalSupply,
+        description: tokenData.description,
+        address: generateFakeAddress()  // Generate a fake address for this token
+    };
+
+    // Add the new token to the array
+    createdTokens.push(newToken);
+
+    // Save the updated tokens list back to localStorage
+    localStorage.setItem('createdTokens', JSON.stringify(createdTokens));
+}
+
 
         function showPaymentModal(amount) {
             // Update payment amount
@@ -1742,6 +1765,7 @@ get_header(); ?>
                 console.log('Could not clear data:', error);
             }
         }
+
 
         // Close modal when clicking outside
         document.getElementById('successModal').addEventListener('click', function(e) {
