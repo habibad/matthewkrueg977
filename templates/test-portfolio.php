@@ -15,7 +15,6 @@ get_header(); ?>
     <title>Portfolio - NovaTools</title>
      
     <style>
-        /* Add the same styles as you already have */
         * {
             margin: 0;
             padding: 0;
@@ -24,19 +23,18 @@ get_header(); ?>
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background: #1a1b23;
             min-height: 100vh;
             color: white;
         }
 
-        /* Portfolio Page Styles (Same as before) */
-        /* ... (Your existing CSS) ... */
-         .header-banner {
-            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        .header-banner {
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
             padding: 12px 20px;
             text-align: center;
             font-size: 14px;
             position: relative;
+            color: white;
         }
 
         .close-banner {
@@ -56,7 +54,8 @@ get_header(); ?>
             justify-content: space-between;
             align-items: center;
             padding: 20px 40px;
-            background: rgba(26, 26, 46, 0.9);
+            background: #1a1b23;
+            border-bottom: 1px solid #2d2e36;
         }
 
         .logo {
@@ -64,6 +63,7 @@ get_header(); ?>
             align-items: center;
             font-size: 18px;
             font-weight: 600;
+            color: white;
         }
 
         .logo::before {
@@ -78,19 +78,22 @@ get_header(); ?>
         }
 
         .nav-links a {
-            color: #94a3b8;
+            color: #9ca3af;
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s;
+            padding: 8px 16px;
+            border-radius: 6px;
         }
 
         .nav-links a:hover,
         .nav-links a.active {
             color: white;
+            background: #2d2e36;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 40px 20px;
         }
@@ -103,30 +106,30 @@ get_header(); ?>
             font-size: 32px;
             font-weight: 700;
             margin-bottom: 8px;
+            color: white;
         }
 
         .portfolio-header p {
-            color: #94a3b8;
+            color: #9ca3af;
             font-size: 16px;
         }
 
         .portfolio-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
             margin-bottom: 40px;
         }
 
         .stat-card {
-            background: rgba(30, 41, 59, 0.5);
+            background: #25262d;
             border-radius: 12px;
             padding: 24px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(51, 65, 85, 0.3);
+            border: 1px solid #2d2e36;
         }
 
         .stat-label {
-            color: #94a3b8;
+            color: #9ca3af;
             font-size: 14px;
             margin-bottom: 8px;
         }
@@ -138,39 +141,48 @@ get_header(); ?>
         }
 
         .portfolio-content {
-            background: rgba(30, 41, 59, 0.5);
+            background: #25262d;
             border-radius: 12px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(51, 65, 85, 0.3);
+            border: 1px solid #2d2e36;
             overflow: hidden;
+            min-height: 400px;
         }
 
         .portfolio-empty {
             text-align: center;
             padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 400px;
         }
 
         .empty-icon {
             width: 80px;
             height: 80px;
-            background: rgba(51, 65, 85, 0.5);
+            background: #2d2e36;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
+            margin: 0 auto 24px;
             font-size: 32px;
+            color: #6b7280;
         }
 
         .empty-title {
             font-size: 20px;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            color: white;
         }
 
         .empty-description {
-            color: #94a3b8;
+            color: #9ca3af;
             margin-bottom: 24px;
+            max-width: 400px;
+            line-height: 1.5;
         }
 
         .btn {
@@ -204,7 +216,7 @@ get_header(); ?>
             align-items: center;
             justify-content: space-between;
             padding: 24px;
-            border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+            border-bottom: 1px solid #2d2e36;
             transition: background-color 0.3s;
         }
 
@@ -213,7 +225,7 @@ get_header(); ?>
         }
 
         .token-item:hover {
-            background: rgba(51, 65, 85, 0.2);
+            background: #2d2e36;
         }
 
         .token-main {
@@ -232,6 +244,8 @@ get_header(); ?>
             align-items: center;
             justify-content: center;
             font-size: 20px;
+            font-weight: 600;
+            color: white;
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -251,30 +265,35 @@ get_header(); ?>
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 4px;
+            color: white;
         }
 
         .token-symbol {
-            color: #94a3b8;
+            color: #9ca3af;
             font-size: 14px;
+            font-weight: 500;
         }
 
         .token-details {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 40px;
             flex-shrink: 0;
+            margin-right: 20px;
         }
 
         .token-detail {
-            text-align: center;
+            text-align: left;
+            min-width: 120px;
         }
 
         .detail-label {
-            color: #94a3b8;
+            color: #9ca3af;
             font-size: 12px;
             margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .detail-value {
@@ -290,96 +309,49 @@ get_header(); ?>
             flex-shrink: 0;
         }
 
-        .action-btn {
-            padding: 8px 16px;
+        .liquidity-status {
+            padding: 6px 12px;
             border-radius: 6px;
-            font-weight: 500;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: none;
             font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 500;
+            text-align: center;
+            min-width: 120px;
         }
 
-        .action-btn-secondary {
-            background: transparent;
-            color: #94a3b8;
-            border: 1px solid #374151;
+        .no-liquidity {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            border: 1px solid rgba(139, 92, 246, 0.2);
         }
 
-        .action-btn-secondary:hover {
-            background: #374151;
-            color: white;
+        .has-liquidity {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
         }
 
-        .action-btn-primary {
+        .add-liquidity-btn {
             background: #3b82f6;
             color: white;
-        }
-
-        .action-btn-primary:hover {
-            background: #2563eb;
-        }
-
-        .status-badge {
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .status-no-liquidity {
-            background: rgba(245, 158, 11, 0.2);
-            color: #f59e0b;
-        }
-
-        .status-with-liquidity {
-            background: rgba(16, 185, 129, 0.2);
-            color: #10b981;
-        }
-
-        .pagination {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 40px;
-            gap: 16px;
-        }
-
-        .pagination-btn {
             padding: 8px 16px;
-            background: transparent;
-            border: 1px solid #374151;
+            border: none;
             border-radius: 6px;
-            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 500;
             cursor: pointer;
             transition: all 0.3s;
-            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        .pagination-btn:hover:not(:disabled) {
-            background: #374151;
-            color: white;
-        }
-
-        .pagination-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .pagination-info {
-            color: #94a3b8;
-            font-size: 14px;
+        .add-liquidity-btn:hover {
+            background: #2563eb;
         }
 
         .footer {
             margin-top: 80px;
             padding: 40px 0;
-            border-top: 1px solid rgba(51, 65, 85, 0.3);
+            border-top: 1px solid #2d2e36;
             display: grid;
             grid-template-columns: 1fr auto auto;
             gap: 40px;
@@ -392,6 +364,7 @@ get_header(); ?>
             font-size: 18px;
             font-weight: 600;
             margin-bottom: 16px;
+            color: white;
         }
 
         .footer-brand::before {
@@ -400,7 +373,7 @@ get_header(); ?>
         }
 
         .footer-description {
-            color: #94a3b8;
+            color: #9ca3af;
             font-size: 14px;
             line-height: 1.6;
             max-width: 300px;
@@ -410,6 +383,7 @@ get_header(); ?>
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 16px;
+            color: white;
         }
 
         .footer-links {
@@ -420,7 +394,7 @@ get_header(); ?>
         }
 
         .footer-links a {
-            color: #94a3b8;
+            color: #9ca3af;
             text-decoration: none;
             font-size: 14px;
             transition: color 0.3s;
@@ -433,46 +407,10 @@ get_header(); ?>
         .footer-bottom {
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid rgba(51, 65, 85, 0.3);
+            border-top: 1px solid #2d2e36;
             text-align: center;
-            color: #64748b;
+            color: #6b7280;
             font-size: 14px;
-        }
-
-        .loading-state {
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .loading-spinner {
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-top: 3px solid #3b82f6;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .token-address {
-            font-family: monospace;
-            background: rgba(51, 65, 85, 0.3);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 11px;
-            color: #94a3b8;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .token-address:hover {
-            background: rgba(51, 65, 85, 0.5);
-            color: white;
         }
 
         @media (max-width: 768px) {
@@ -503,7 +441,7 @@ get_header(); ?>
             }
 
             .token-details {
-                gap: 16px;
+                gap: 20px;
                 width: 100%;
                 justify-content: space-between;
             }
@@ -519,13 +457,10 @@ get_header(); ?>
                 gap: 24px;
             }
         }
-
-        
     </style>
 </head>
 
 <body>
-
     <!-- Header Banner -->
     <div class="header-banner">
         🎉 Limited Time Offer: Token creation is now FREE! Don't miss out on launching your project.
@@ -536,10 +471,10 @@ get_header(); ?>
     <nav class="navbar">
         <div class="logo">NovaTools</div>
         <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Create Token</a></li>
-            <li><a href="#">Add Liquidity</a></li>
-            <li><a href="#" class="active">Portfolio</a></li>
+            <li><a href="/matthewkrueg/">Home</a></li>
+            <li><a href="/matthewkrueg/create-token">Create Token</a></li>
+            <li><a href="/matthewkrueg/add-liquidity">Add Liquidity</a></li>
+            <li><a href="/matthewkrueg/portfolio" class="active">Portfolio</a></li>
         </ul>
     </nav>
 
@@ -569,31 +504,18 @@ get_header(); ?>
 
         <!-- Portfolio Content -->
         <div class="portfolio-content">
-            <!-- Loading State -->
-            <div class="loading-state" id="loadingState" style="display: none;">
-                <div class="loading-spinner"></div>
-                <p>Loading your portfolio...</p>
-            </div>
-
             <!-- Empty State -->
             <div class="portfolio-empty" id="emptyState">
-                <div class="empty-icon">📊</div>
-                <h2 class="empty-title">No tokens found</h2>
-                <p class="empty-description">You haven't created any tokens yet. Start by creating your first SPL token.</p>
-                <a href="/create-token" class="btn btn-primary">Create Your First Token</a>
+                <div class="empty-icon">🔍</div>
+                <h2 class="empty-title">No tokens created</h2>
+                <p class="empty-description">Create your first token to get started with liquidity management.</p>
+                <a href="/create-token" class="btn btn-primary">Create a Token</a>
             </div>
 
             <!-- Token List -->
             <div class="token-list" id="tokenList" style="display: none;">
                 <!-- Tokens will be populated by JavaScript -->
             </div>
-        </div>
-
-        <!-- Pagination -->
-        <div class="pagination" id="pagination" style="display: none;">
-            <button class="pagination-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
-            <span class="pagination-info" id="pageInfo">Page 1 of 1</span>
-            <button class="pagination-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
         </div>
     </div>
 
@@ -628,10 +550,6 @@ get_header(); ?>
     </div>
 
     <script>
-        let currentPage = 1;
-        let tokensPerPage = 10;
-        let allTokens = [];
-
         // Initialize portfolio
         document.addEventListener('DOMContentLoaded', function() {
             loadPortfolio();
@@ -642,8 +560,9 @@ get_header(); ?>
 
             // If there are no tokens, display the empty state
             if (createdTokens.length === 0) {
-                document.getElementById('emptyState').style.display = 'block';
+                document.getElementById('emptyState').style.display = 'flex';
                 document.getElementById('tokenList').style.display = 'none';
+                updateStats();
                 return;
             }
 
@@ -657,6 +576,7 @@ get_header(); ?>
 
             // Loop through createdTokens and add them to the list
             createdTokens.forEach(token => {
+                const hasLiquidity = token.hasLiquidity || false;
                 const tokenItem = document.createElement('div');
                 tokenItem.className = 'token-item';
 
@@ -673,21 +593,20 @@ get_header(); ?>
 
                     <div class="token-details">
                         <div class="token-detail">
-                            <div class="detail-label">Total Supply</div>
+                            <div class="detail-label">🪙 Total Supply</div>
                             <div class="detail-value">${formatNumber(token.totalSupply)}</div>
                         </div>
                         <div class="token-detail">
-                            <div class="detail-label">Description</div>
-                            <div class="detail-value">${token.description}</div>
+                            <div class="detail-label">📊 Decimals</div>
+                            <div class="detail-value">${token.decimals || 9}</div>
                         </div>
-                        <div class="token-detail">
-                            <div class="detail-label">Address</div>
-                            <div class="detail-value">
-                                <div class="token-address" onclick="copyAddress('${token.address}')">
-                                    ${token.address.substring(0, 8)}...${token.address.substring(token.address.length - 8)}
-                                </div>
-                            </div>
+                    </div>
+
+                    <div class="token-actions">
+                        <div class="liquidity-status ${hasLiquidity ? 'has-liquidity' : 'no-liquidity'}">
+                            ${hasLiquidity ? 'Liquidity Added' : 'No liquidity added yet.'}
                         </div>
+                        ${!hasLiquidity ? `<a href="/matthewkrueg/add-liquidity?token=${token.address || ''}" class="add-liquidity-btn">Add Liquidity</a>` : ''}
                     </div>
                 `;
 
@@ -702,21 +621,13 @@ get_header(); ?>
             return parseInt(num).toLocaleString();
         }
 
-        // Copy address to clipboard
-        function copyAddress(address) {
-            navigator.clipboard.writeText(address).then(() => {
-                alert('Address copied to clipboard!');
-            }).catch(err => {
-                console.error('Failed to copy address: ', err);
-            });
-        }
-
         function updateStats() {
-            const totalTokens = allTokens.length;
-            const withLiquidity = allTokens.filter(token => token.hasLiquidity).length;
+            const createdTokens = JSON.parse(localStorage.getItem('createdTokens')) || [];
+            const totalTokens = createdTokens.length;
+            const withLiquidity = createdTokens.filter(token => token.hasLiquidity).length;
 
             // Calculate total value (simplified - in real app would use actual token prices)
-            const totalValue = allTokens.reduce((sum, token) => {
+            const totalValue = createdTokens.reduce((sum, token) => {
                 if (token.hasLiquidity && token.liquidityAmount) {
                     return sum + parseFloat(token.liquidityAmount);
                 }
@@ -725,30 +636,8 @@ get_header(); ?>
 
             document.getElementById('totalTokens').textContent = totalTokens;
             document.getElementById('withLiquidity').textContent = withLiquidity;
-            document.getElementById('totalValue').textContent = totalValue > 0 ? `$${(totalValue * 100).toFixed(2)}` : '$0.00'; // Rough USD estimate
-        }
-
-        // Handle pagination
-        function updatePagination() {
-            const totalPages = Math.ceil(allTokens.length / tokensPerPage);
-
-            document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
-            document.getElementById('prevBtn').disabled = currentPage === 1;
-            document.getElementById('nextBtn').disabled = currentPage === totalPages;
-        }
-
-        function changePage(direction) {
-            const totalPages = Math.ceil(allTokens.length / tokensPerPage);
-            const newPage = currentPage + direction;
-
-            if (newPage >= 1 && newPage <= totalPages) {
-                currentPage = newPage;
-                loadPortfolio();
-            }
+            document.getElementById('totalValue').textContent = totalValue > 0 ? `$${(totalValue * 100).toFixed(2)}` : '$0.00';
         }
     </script>
-
-   
 </body>
 </html>
-
