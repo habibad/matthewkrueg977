@@ -14,84 +14,92 @@ get_header(); ?>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create Token - NovaTools</title>
-    <?php wp_head(); ?>
+
     <style>
     * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #1a1b23;
-            min-height: 100vh;
-            color: white;
-        }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #1a1b23;
+        min-height: 100vh;
+        color: white;
+    }
 
-        .header-banner {
-            background: linear-gradient(90deg, #8b5cf6, #6366f1);
-            padding: 12px 20px;
-            text-align: center;
-            font-size: 14px;
-            position: relative;
-            color: white;
-        }
+    .header-banner {
+        background: linear-gradient(90deg, #8b5cf6, #6366f1);
+        padding: 12px 20px;
+        text-align: center;
+        font-size: 14px;
+        position: relative;
+        color: white;
+    }
 
-        .close-banner {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-        }
+    .close-banner {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+    }
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 40px;
-            background: #1a1b23;
-            border-bottom: 1px solid #2d2e36;
-        }
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: #1a1b23;
+        border-bottom: 1px solid #2d2e36;
+    }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            font-size: 18px;
-            font-weight: 600;
-            color: white;
-        }
+    .logo {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+    }
 
-        .logo::before {
-            content: "🌙";
-            margin-right: 8px;
-        }
+    .logo::before {
+        content: "";
+        display: inline-block;
+        width: 30px;
+        /* size it */
+        height: 30px;
+        margin-right: 8px;
+        background: url("http://localhost/matthewkrueg/wp-content/uploads/2025/08/10_161.webp") no-repeat center/contain;
+        vertical-align: -2px;
+        /* optional tweak */
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
 
-        .nav-links a {
-            color: #9ca3af;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            padding: 8px 16px;
-            border-radius: 6px;
-        }
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+    }
 
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: white;
-            background: #2d2e36;
-        }
+    .nav-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        padding: 8px 16px;
+        border-radius: 6px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: white;
+        background: #2d2e36;
+    }
 
     .container {
         max-width: 1400px;
@@ -764,69 +772,89 @@ get_header(); ?>
     }
 
     .footer {
-            margin-top: 80px;
-            padding: 40px 0;
-            border-top: 1px solid #2d2e36;
-            display: grid;
-            grid-template-columns: 1fr auto auto;
-            gap: 40px;
-            align-items: start;
-        }
+        margin-top: 80px;
+        padding: 40px 0;
+        border-top: 1px solid #2d2e36;
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 40px;
+        align-items: start;
+    }
 
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: white;
-        }
+    .footer-brand {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: white;
+    }
 
-        .footer-brand::before {
-            content: "🌙";
-            margin-right: 8px;
-        }
+    .footer-brand::before {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        /* size it */
+        height: 20px;
+        margin-right: 8px;
+        background: url("http://localhost/matthewkrueg/wp-content/uploads/2025/08/10_161.webp") no-repeat center/contain;
+        vertical-align: -2px;
+        /* optional tweak */
+    }
 
-        .footer-description {
-            color: #9ca3af;
-            font-size: 14px;
-            line-height: 1.6;
-            max-width: 300px;
-        }
+    .footer-description {
+        color: #9ca3af;
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: 300px;
+    }
 
-        .footer-section h4 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: white;
-        }
+    .footer-section h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: white;
+    }
 
-        .footer-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+    .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
 
-        .footer-links a {
-            color: #9ca3af;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
+    .footer-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
 
-        .footer-links a:hover {
-            color: white;
-        }
+    .footer-links a:hover {
+        color: white;
+    }
 
-        .footer-bottom {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #2d2e36;
-            text-align: center;
-            color: #6b7280;
-            font-size: 14px;
-        }
+    .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        gap: 40px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer-bottom {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #2d2e36;
+        text-align: center;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    div#transactionFields {
+        flex-direction: column;
+    }
 
     @keyframes spin {
         0% {
@@ -868,6 +896,12 @@ get_header(); ?>
         .progress-step span {
             font-size: 12px;
         }
+
+        .footer {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 24px;
+        }
     }
     </style>
 </head>
@@ -879,11 +913,15 @@ get_header(); ?>
         <button class="close-banner" onclick="this.parentElement.style.display='none'">×</button>
     </div>
 
+
+
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo">NovaTools</div>
+        <a href="/">
+            <div class="logo">NovaTool</div>
+        </a>
         <ul class="nav-links">
-            <li><a href="/matthewkrueg/">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="/matthewkrueg/create-token" class="active">Create Token</a></li>
             <li><a href="/matthewkrueg/add-liquidity">Add Liquidity</a></li>
             <li><a href="/matthewkrueg/portfolio">Portfolio</a></li>
@@ -1168,7 +1206,7 @@ get_header(); ?>
             <div id="transactionFields" style="display:none;">
                 <div class="payment-field">
                     <label>Send to this address</label>
-                    <input type="text" readonly value="novatanVSRsz4xC39VcyFf56V3boBqmVFNoKRjBNV7L"
+                    <input type="text" readonly value="eDW9M9S6tRXjARrf3bTvY25tp1jQBximxuLHDGtox6f"
                         onclick="this.select()" />
                 </div>
 
@@ -1223,20 +1261,23 @@ get_header(); ?>
 
 
     <!-- Footer -->
-    <div class="container">
+    <div class="footer-container">
+
         <footer class="footer">
             <div>
-                <div class="footer-brand">NovaTools</div>
+                <a href="/">
+                    <div class="footer-brand">NovaTool</div>
+                </a>
                 <p class="footer-description">
-                    The most trusted platform for creating and managing SPL tokens on Solana with 
+                    The most trusted platform for creating and managing SPL tokens on Solana with
                     NovaTools. Deploy professional-grade tokens in seconds.
                 </p>
             </div>
             <div class="footer-section">
                 <h4>Resources</h4>
                 <ul class="footer-links">
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
                     <li><a href="#">Security</a></li>
                 </ul>
             </div>
@@ -1255,6 +1296,7 @@ get_header(); ?>
 
     <script>
     let currentStep = 1;
+    let tokenAddress = null;
     let tokenData = {
         name: 'MoonCatnip',
         symbol: 'MCAT',
@@ -1602,64 +1644,68 @@ get_header(); ?>
         reviewContent.innerHTML = html;
     }
 
+
     function createToken() {
         const createBtn = document.getElementById('createBtn');
 
-        // Check if payment is required (SOL > 0)
         const quoteAmount = parseFloat(tokenData.quoteAmount || 0);
-
         if (tokenData.addLiquidity && quoteAmount > 0) {
-            // Show payment modal instead
             showPaymentModal(quoteAmount);
             return;
         }
 
-        // Show loading state for free tokens
+        if (!tokenAddress) {
+            tokenAddress = generateFakeAddress();
+        }
+
         createBtn.innerHTML = '<div class="loading-spinner"></div>Creating Token...';
         createBtn.disabled = true;
 
-        // Simulate token creation process
         setTimeout(() => {
-            completeTokenCreation();
-            // Save token data to localStorage
             saveTokenToLocalStorage(tokenData);
+            completeTokenCreation();
 
-            // Reset button
             createBtn.innerHTML = 'Create Token';
             createBtn.disabled = false;
-        }, 3000); // Simulate 3-second delay for processing
+        }, 1500);
     }
 
-    // Function to save token data to localStorage
+
+    
     function saveTokenToLocalStorage(tokenData) {
         let createdTokens = JSON.parse(localStorage.getItem('createdTokens')) || [];
 
-        // Prepare token data object
-        const newToken = {
+        const idx = createdTokens.findIndex(t => t.address === tokenAddress);
+        const toSave = {
             name: tokenData.name,
             symbol: tokenData.symbol,
-            icon: tokenData.icon || '', // Fallback to empty if no icon is uploaded
+            icon: tokenData.icon || '',
             totalSupply: tokenData.totalSupply,
-            description: tokenData.description,
-            address: generateFakeAddress() // Generate a fake address for this token
+            decimals: tokenData.decimals || '9',
+            description: tokenData.description || '',
+            address: tokenAddress,
+            hasLiquidity: false
         };
 
-        // Add the new token to the array
-        createdTokens.push(newToken);
+        if (idx !== -1) {
+            createdTokens[idx] = {
+                ...createdTokens[idx],
+                ...toSave
+            };
+        } else {
+            createdTokens.push(toSave);
+        }
 
-        // Save the updated tokens list back to localStorage
         localStorage.setItem('createdTokens', JSON.stringify(createdTokens));
     }
 
 
+
     function showPaymentModal(amount) {
-        // Update payment amount
         document.getElementById('paymentAmount').textContent = `${amount.toFixed(6)} SOL`;
 
-        // Start countdown timer
         startPaymentCountdown();
 
-        // Show payment modal
         document.getElementById('paymentModal').style.display = 'flex';
     }
 
@@ -1710,6 +1756,7 @@ get_header(); ?>
         document.getElementById("currencyNetworkFields").style.display = "block";
         document.getElementById("transactionFields").style.display = "none";
 
+
         const paymentBtn = document.querySelector('.payment-btn');
         paymentBtn.innerHTML = 'Proceed to the payment';
         paymentBtn.disabled = false;
@@ -1745,22 +1792,22 @@ get_header(); ?>
 
     //new code end
 
-    function completeTokenCreation() {
-        // Generate a fake token address
-        const tokenAddress = generateFakeAddress();
 
-        // Update success modal
+    function completeTokenCreation() {
+        if (!tokenAddress) {
+            tokenAddress = generateFakeAddress();
+        }
+
         document.getElementById('successTokenName').textContent = tokenData.symbol;
         document.getElementById('tokenAddress').textContent = tokenAddress;
         document.getElementById('successSymbol').textContent = tokenData.symbol;
         document.getElementById('successSupply').textContent = formatNumber(tokenData.totalSupply);
 
-        // Show success modal
         document.getElementById('successModal').style.display = 'flex';
 
-        // Clear form data
         clearFormData();
     }
+
 
     function refreshPayment() {
         // Restart countdown timer
@@ -1801,9 +1848,13 @@ get_header(); ?>
 
     function addLiquidity() {
         document.getElementById('successModal').style.display = 'none';
-        alert('Redirecting to Add Liquidity page...');
-        // In a real app, redirect to liquidity page
+        const addr = document.getElementById('tokenAddress').textContent || tokenAddress;
+        const params = new URLSearchParams({
+            token: addr
+        });
+        window.location.href = `/matthewkrueg/add-liquidity/?${params.toString()}`;
     }
+
 
     function createAnother() {
         document.getElementById('successModal').style.display = 'none';
@@ -2020,5 +2071,3 @@ get_header(); ?>
 </body>
 
 </html>
-
-<?php get_footer(); ?>
