@@ -32,7 +32,7 @@ get_header(); ?>
         /* size it */
         height: 30px;
         margin-right: 8px;
-        background: url("http://localhost/matthewkrueg/wp-content/uploads/2025/08/10_161.webp") no-repeat center/contain;
+        background: url("/wp-content/uploads/2025/08/10_161.webp") no-repeat center/contain;
         vertical-align: -2px;
         /* optional tweak */
     }
@@ -94,7 +94,7 @@ get_header(); ?>
         /* size it */
         height: 30px;
         margin-right: 8px;
-        background: url("http://localhost/matthewkrueg/wp-content/uploads/2025/08/10_161.webp") no-repeat center/contain;
+        background: url("/wp-content/uploads/2025/08/10_161.webp") no-repeat center/contain;
         vertical-align: -2px;
         /* optional tweak */
     }
@@ -194,7 +194,7 @@ get_header(); ?>
                 <h4>Resources</h4>
                 <ul class="footer-links">
                     <li><a href="/terms">Terms of Service</a></li>
-                    <li><a href="/terms">Privacy Policy</a></li>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
                     <li><a href="#">Security</a></li>
                 </ul>
             </div>
